@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First</title>
+    
+</head>
+<body>
+    <div id="diva" style="visibility: hidden;">Iam a client block not seen in browser</div>
+    <div id="mydiv" style="background-color: red; color: chartreuse; font-weight: bolder; border-radius: 20px; align-content: center;"></div>
+
+<script>
+        const ws=new WebSocket("ws://localhost:9898");
+        ws.onopen=function(){
+            console.log("Socket client is connected");
+            ws.send(document.getElementById("diva").innerHTML);
+        }
+        ws.onmessage=function(e){
+            document.getElementById("mydiv").innerHTML=e.data;
+        }
+    </script>
+
+</body>
+</html>
